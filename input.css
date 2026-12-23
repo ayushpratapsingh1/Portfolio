@@ -1,6 +1,0 @@
-/* start tailwindcss */
-/* npx tailwindcss -i ./input.css -o ./output.css --watch */
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
