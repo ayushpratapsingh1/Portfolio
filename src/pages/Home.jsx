@@ -9,6 +9,7 @@ import { StackIcons } from "../components/TechIcon";
 import { certificates, education, principles, ticker } from "../content/experience";
 import { profile } from "../content/profile";
 import { projects } from "../content/projects";
+import { pages } from "../content/seo";
 import { work } from "../content/work";
 import usePage from "../usePage";
 
@@ -30,10 +31,7 @@ const terminal = [
 const stackRow = [...ticker, "AWS", "EKS", "Docker", "PagerDuty", "Python", "SQL"];
 
 export default function Home() {
-  usePage(
-    "Ayush Pratap Singh — DevOps Engineer",
-    "Ayush Pratap Singh is a DevOps engineer at Reltio, working on cloud platform operations and FinOps: on-call, alerting, access, cost allocation, virtual tagging, and ownership.",
-  );
+  usePage(pages["/"].title, pages["/"].description);
   const featured = projects.filter((project) => project.live);
 
   return (

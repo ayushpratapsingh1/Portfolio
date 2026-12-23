@@ -5,14 +5,12 @@ import { Reveal, TiltCard } from "../components/fx";
 import { CardSkeleton } from "../components/Skeletons";
 import { StackIcons } from "../components/TechIcon";
 import { filters, projects } from "../content/projects";
+import { pages } from "../content/seo";
 import { useMotion } from "../motion";
 import usePage from "../usePage";
 
 export default function Projects() {
-  usePage(
-    "Projects — Ayush Pratap Singh",
-    "Public repositories and the live demos that still respond.",
-  );
+  usePage(pages["/projects"].title, pages["/projects"].description);
   const { motion: on } = useMotion();
   const [area, setArea] = useState("all");
   const [shown, setShown] = useState("all");

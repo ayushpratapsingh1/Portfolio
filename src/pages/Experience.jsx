@@ -3,13 +3,11 @@ import { Reveal, TiltCard } from "../components/fx";
 import TechIcon, { Tag } from "../components/TechIcon";
 import { certificates, education, experience, skills, upcoming } from "../content/experience";
 import { profile } from "../content/profile";
+import { pages } from "../content/seo";
 import usePage from "../usePage";
 
 export default function Experience() {
-  usePage(
-    "Experience — Ayush Pratap Singh",
-    "DevOps engineer at Reltio since July 2025. B.Tech in Computer Science completed July 2026, CGPA 8.60.",
-  );
+  usePage(pages["/experience"].title, pages["/experience"].description);
 
   return (
     <div className="page">

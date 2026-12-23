@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import { pages } from "../content/seo";
 import usePage from "../usePage";
 
 export default function NotFound() {
-  usePage("Not found — Ayush Pratap Singh", "That page is not on this site.");
+  usePage(pages.notFound.title, pages.notFound.description, { noindex: true });
 
   return (
     <div className="page">

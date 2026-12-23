@@ -7,9 +7,6 @@ import "@fontsource-variable/jetbrains-mono";
 import App from "./App";
 import "./styles.css";
 
-const redirect = new URLSearchParams(window.location.search).get("redirect");
-if (redirect !== null) window.history.replaceState(null, "", `/${redirect}`);
-
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />

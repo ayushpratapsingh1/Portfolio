@@ -50,9 +50,10 @@ Open the site through Vite. Serving the folder with `python -m http.server`, or 
 ```text
 Portfolio/
 ├── index.html          page shell, SEO tags, link preview, structured data
-├── netlify.toml        build command, publish folder, Node version, SPA fallback
+├── netlify.toml        build command, publish folder, Node version
 ├── vite.config.js
-├── public/             files served as-is: favicon, app icon, link preview, redirects
+├── prerender.js        build step: HTML per route, sitemap, robots, 404, Netlify rewrites
+├── public/             files served as-is: favicon, app icon, link preview
 └── src/
     ├── content/        all text on the site, as plain data
     ├── pages/          one component per route
@@ -73,6 +74,7 @@ Most edits happen in `src/content` and need no component changes:
 - `work.js` for the eight case studies
 - `projects.js` for the public projects
 - `experience.js` for the role, certifications, skills, education, and principles
+- `seo.js` for page titles and descriptions
 
 ## Design
 
@@ -98,21 +100,17 @@ Netlify reads `netlify.toml`, so connecting the repository is enough:
 - Publish directory: `dist`
 - Node: 20
 
-`public/_redirects` sends every path to the app, so a refresh on `/work/virtual-tagging` still works. On hosts without that support, such as GitHub Pages, `public/404.html` sends the visitor to the app, which restores the original path.
+## Search engines
 
-## Replacing the old code on GitHub
+`npm run build` runs `prerender.js` after Vite. For every route, including each `/work/:slug`, it writes an HTML file with that page's title, description, canonical URL, and link-preview tags, plus the page text, so crawlers see real content before any JavaScript runs. The app then mounts over it. The same step writes:
 
-```bash
-git clone https://github.com/ayushpratapsingh1/Portfolio.git
-cd Portfolio
-git rm -r -q .
-# copy the contents of this folder in, without node_modules or dist
-git add -A
-git commit -m "Rebuild portfolio as a React app"
-git push origin main
-```
+- `dist/sitemap.xml` and `dist/robots.txt`
+- `dist/_redirects`, which maps each route to its file and returns a real 404 status for anything else
+- `dist/404.html`, marked `noindex`, which still loads the app
 
-`.gitignore` already keeps `node_modules` and `dist` out of the repository.
+Titles and descriptions live in `src/content/seo.js`, and the person and site structured data is in `index.html`.
+
+After deploying, submit `https://ayushpratapsingh.netlify.app/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Contact form
 

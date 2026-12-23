@@ -3,13 +3,11 @@ import External from "../components/External";
 import { Reveal, TiltCard } from "../components/fx";
 import TechIcon from "../components/TechIcon";
 import { profile } from "../content/profile";
+import { pages } from "../content/seo";
 import usePage from "../usePage";
 
 export default function Contact() {
-  usePage(
-    "Contact — Ayush Pratap Singh",
-    "Email, phone, LinkedIn, GitHub, and a form that posts to the same inbox.",
-  );
+  usePage(pages["/contact"].title, pages["/contact"].description);
 
   const direct = [
     ["Email", profile.email, `mailto:${profile.email}`, false],

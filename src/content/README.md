@@ -8,6 +8,7 @@ All the text on the site lives here as plain JavaScript data. Changing a file he
 | `work.js` | `tracks` (DevOps, FinOps), `work` (eight case studies) | Home, `/work`, `/work/:slug` |
 | `projects.js` | `projects`, `filters` | Home (projects with a live link), `/projects` |
 | `experience.js` | `experience`, `skills`, `education`, `certificates`, `upcoming`, `principles`, `ticker` | `/experience`, home, footer |
+| `seo.js` | `siteUrl`, `pages` (title and description per route), `caseStudyMeta` | Browser tab, search results, link previews |
 
 ## Adding a case study
 

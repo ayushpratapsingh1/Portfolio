@@ -1,12 +1,10 @@
 import { Reveal } from "../components/fx";
 import WorkTracks from "../components/WorkTracks";
+import { pages } from "../content/seo";
 import usePage from "../usePage";
 
 export default function WorkIndex() {
-  usePage(
-    "Work — Ayush Pratap Singh",
-    "Private platform systems in two tracks: DevOps (on-call, alerting, access, environments) and FinOps (virtual tagging, EKS cost, ownership, multi-cloud billing).",
-  );
+  usePage(pages["/work"].title, pages["/work"].description);
 
   return (
     <div className="page">

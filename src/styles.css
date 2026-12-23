@@ -504,6 +504,10 @@ html.motion-off .cursor-glow { display: none; }
   .footer-base p:nth-child(2) { display: none; }
 }
 
+.prerender { width: min(820px, calc(100% - 2.6rem)); margin: 0 auto; padding: 3rem 0; line-height: 1.6; }
+.prerender nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.prerender h2 { margin-top: 2rem; }
+
 @media print {
   .site-header, .site-footer, .boot, .aurora, .grid-bg, .cursor-glow, .scroll-progress, .marquee-wrap, .hero-3d, .terminal { display: none; }
   body { background: white; color: black; }

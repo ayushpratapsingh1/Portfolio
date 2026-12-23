@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Reveal, TiltCard } from "../components/fx";
 import { Tag } from "../components/TechIcon";
+import { caseStudyMeta, pages } from "../content/seo";
 import { work } from "../content/work";
 import usePage from "../usePage";
 import NotFound from "./NotFound";
@@ -9,11 +10,9 @@ export default function CaseStudy() {
   const { slug } = useParams();
   const index = work.findIndex((item) => item.slug === slug);
   const study = work[index];
+  const meta = study ? caseStudyMeta(study) : pages.notFound;
 
-  usePage(
-    study ? `${study.title} — Ayush Pratap Singh` : "Not found — Ayush Pratap Singh",
-    study ? study.summary : "That page is not on this site.",
-  );
+  usePage(meta.title, meta.description, { noindex: !study });
 
   if (!study) return <NotFound />;
 
