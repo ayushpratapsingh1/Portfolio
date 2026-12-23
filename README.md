@@ -100,20 +100,6 @@ Netlify reads `netlify.toml`, so connecting the repository is enough:
 
 `public/_redirects` sends every path to the app, so a refresh on `/work/virtual-tagging` still works. On hosts without that support, such as GitHub Pages, `public/404.html` sends the visitor to the app, which restores the original path.
 
-## Replacing the old code on GitHub
-
-```bash
-git clone https://github.com/ayushpratapsingh1/Portfolio.git
-cd Portfolio
-git rm -r -q .
-# copy the contents of this folder in, without node_modules or dist
-git add -A
-git commit -m "Rebuild portfolio as a React app"
-git push origin main
-```
-
-`.gitignore` already keeps `node_modules` and `dist` out of the repository.
-
 ## Contact form
 
 The form posts to Web3Forms. The access key in `src/content/profile.js` is meant to be public; Web3Forms ties it to the inbox it delivers to.
