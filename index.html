@@ -25,7 +25,12 @@
   <meta name="twitter:image" content="https://ayushpratapsingh.netlify.app/og.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    html { background: #0a0a0b; color: #f2efe8; }
+    html.js .prerender { display: none; }
+  </style>
   <script>
+    document.documentElement.classList.add("js");
     try {
       if (localStorage.getItem("motion") === "off") {
         document.documentElement.classList.add("motion-off");
